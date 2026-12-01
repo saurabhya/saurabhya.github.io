@@ -21,9 +21,9 @@ where I worked on complex-valued deep learning for computer vision. Before that,
 M.Sc. and B.Sc. (Hons.) in Computer Science at the University of Delhi.
 
 Off the clock, I normally spend my time looking for new keyboards. My current rotation of keyboard
-includes a cusomt made low-profile wireless <kbd class="kbd">Chocofi</kbd>, Wireless version of <kbd class="kbd">Sofle-v2</kbd>Sofle-v2 and an old <kbd class="kbd">RK86</kbd>.
+includes a custom made low-profile wireless <kbd class="kbd">Chocofi</kbd>, Wireless version of <kbd class="kbd">Sofle-v2</kbd> and an old <kbd class="kbd">RK86</kbd>.
 I do like to run and eventually plan to transition to triathlon. But, these days I haven't been good at
-managing my time. I have also taken up sketching whick brings calm and composure and helps me focus.
+managing my time. I have also taken up sketching which brings calm and helps me focus.
 
 Also, I would like to thank my colleague [Apurv Dube]() for generously gifting this domain name.
 
