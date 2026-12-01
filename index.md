@@ -20,9 +20,10 @@ under [Dr. Koteswar Rao Jerripothula](https://sites.google.com/site/koteswarraoj
 where I worked on complex-valued deep learning for computer vision. Before that, I did my
 M.Sc. and B.Sc. (Hons.) in Computer Science at the University of Delhi.
 
-Off the clock, I'm probably extolling the virtues of <kbd class="kbd">:wq</kbd>, hunting down
-the perfect keyboard, or out for an early-morning run. Recently I've been trying to
-get better at sketching with fountain pens.
+Off the clock, I normally spend my time looking for new keyboards. My current rotation of keyboard
+includes a cusomt made low-profile wireless <kbd class="kbd">Chocofi</kbd>, Wireless version of <kbd class="kbd">Sofle-v2</kbd>Sofle-v2 and an old <kbd class="kbd">RK86</kbd>.
+I do like to run and eventually plan to transition to triathlon. But, these days I haven't been good at
+managing my time. I have also taken up sketching whick brings calm and composure and helps me focus.
 
 Also, I would like to thank my colleague [Apurv Dube]() for generously gifting this domain name.
 

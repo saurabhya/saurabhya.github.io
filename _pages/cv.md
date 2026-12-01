@@ -30,8 +30,8 @@ description: A short timeline. For the long version, please <a href="mailto:saur
       <p class="cv-row__title">Research Scientist</p>
       <p class="cv-row__sub">Microsoft · Bangalore</p>
       <ul class="cv-row__notes">
-        <li>Efficient neural-network architectures for time-series forecasting, anomaly detection, and generation.</li>
-        <li>Advised by Dr. Vijay Srinivas Agneeswaran and Dr. Badri Narayana Patro.</li>
+        <li>Efficient models for time-series forecasting, anomaly detection, and generation.</li>
+        <li>Knowledge retrieval with Language Models</li>
       </ul>
     </div>
   </div>
@@ -57,12 +57,12 @@ description: A short timeline. For the long version, please <a href="mailto:saur
   <h2><span class="prompt">$</span> ~/education</h2>
 
   <div class="cv-row">
-    <span class="cv-row__year">Ongoing</span>
+    <span class="cv-row__year">2026</span>
     <div>
       <p class="cv-row__title">PhD, Computer Science and Engineering</p>
       <p class="cv-row__sub">IIIT Delhi · advised by Dr. Koteswar Rao Jerripothula</p>
       <ul class="cv-row__notes">
-        <li>Complex-valued deep learning for computer vision.</li>
+        <li>Complex-valued Deep Learning for Computer Vision.</li>
       </ul>
     </div>
   </div>

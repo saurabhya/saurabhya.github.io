@@ -14,6 +14,12 @@ description: Peer-reviewed work and pre-prints, newest first.
 <h2 class="pub-year">2026</h2>
 <ul class="pubs">
   <li class="pub">
+    <p class="pub__title">The Silent Regression Problem in Agent Verification</p>
+    <p class="pub__authors">Purva Tijare, <strong>Saurabh Yadav</strong></p>
+    <p class="pub__venue">NeurIPS Workshop, Who Verifies the Agents? Towards Reliable Agent Development</p>
+    <!-- <p class="pub__links"><span class="pub__status">under review</span><a href="" rel="noopener" target="_blank">paper</a></p> -->
+  </li>
+  <li class="pub">
     <p class="pub__title">Unsure but Certain: Uncovering the Representation-Confidence Gap in Diffusion Language Models</p>
     <p class="pub__authors"><strong>Saurabh Yadav</strong>, Badri Narayana Patro, Vijay Srinivas Agneeswaran</p>
     <p class="pub__venue">Pre-print</p>
