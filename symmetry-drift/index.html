@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controlling Symmetry Drift in Forward-Only Continual Learning</title>
+  <meta name="description" content="An ICLR 2027 project on gauge-damped node perturbation: a local correction for symmetry drift in forward-only continual learning.">
+  <meta name="theme-color" content="#faf8ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Controlling Symmetry Drift in Forward-Only Continual Learning">
+  <meta property="og:description" content="How to keep a forward-only network ready for its next task without changing what it predicts today.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23f3eedc'/%3E%3Cg fill='none' stroke='%231f3c83' stroke-width='2'%3E%3Cellipse cx='20' cy='20' rx='15' ry='7' transform='rotate(-38 20 20)'/%3E%3Cellipse cx='20' cy='20' rx='10' ry='4' transform='rotate(-38 20 20)'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" data-paper-url="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(-38 20 20)"/>
+          <ellipse cx="20" cy="20" rx="12" ry="4.5" transform="rotate(-38 20 20)"/>
+          <circle cx="27" cy="13" r="2.7"/>
+        </svg>
+        <span>Symmetry Drift</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a class="nav-paper" data-paper-link hidden>Paper <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="shell hero" aria-labelledby="paper-title">
+      <div class="hero-copy">
+        <p class="eyebrow venue"><span class="venue-dot" aria-hidden="true"></span> Accepted at ICLR 2027</p>
+        <h1 id="paper-title">
+          Controlling <em>Symmetry Drift</em>
+          <span class="title-tail">in Forward-Only<br>
+            Continual Learning</span>
+        </h1>
+        <p class="byline">
+          <span class="byline-label">Contact</span>
+          <a href="https://saura.bh/">Saurabh Yadav <span aria-hidden="true">&#8599;</span></a>
+          <span class="byline-divider" aria-hidden="true"></span> Microsoft
+        </p>
+        <p class="lede">Node perturbation can unbalance ReLU weights without changing predictions. <strong>Gauge damping</strong> limits that drift so the model can keep learning.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#orbit">Try the demo <span aria-hidden="true">&#8595;</span></a>
+          <a class="button button-outline" href="#results">View results <span aria-hidden="true">&#8594;</span></a>
+          <a class="button button-outline" data-paper-link hidden>Read the paper <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+
+      <figure class="orbit" id="orbit" tabindex="-1">
+        <figcaption class="orbit-heading">
+          <p class="eyebrow">ReLU unit <span aria-hidden="true">/</span> Symmetry orbit</p>
+          <p class="orbit-title">One function, many weights.</p>
+        </figcaption>
+        <div class="orbit-controls" hidden>
+          <div class="range-label">
+            <label for="orbit-scale">Rescale weights <span id="scale-value" aria-hidden="true">c = 1.00</span></label>
+            <button type="button" class="orbit-reset" id="orbit-reset" aria-label="Reset to starting weights">Reset</button>
+          </div>
+          <input id="orbit-scale" type="range" min="-1" max="1" step="0.05" value="0" aria-describedby="orbit-note">
+          <p class="visually-hidden" id="orbit-status" role="status"></p>
+        </div>
+        <svg class="orbit-plot" viewBox="0 0 430 263" aria-hidden="true">
+          <defs>
+            <clipPath id="orbit-plot-area">
+              <rect x="61" y="35" width="331" height="185"/>
+            </clipPath>
+          </defs>
+          <path class="plot-grid" d="M61 48H392 M61 91H392 M61 134H392 M61 177H392 M138 35V220 M215 35V220 M292 35V220 M369 35V220"/>
+          <g clip-path="url(#orbit-plot-area)">
+            <path class="plot-context" d="M87 31C106 158 187 198 392 208 M105 32C137 159 238 185 392 197 M167 31C192 85 239 134 392 165 M209 32C249 89 310 127 392 143"/>
+            <path class="plot-orbit" d="M130.3 28.89C140.57 57.20 150.83 74.12 161.1 87.69C179.07 111.44 197.03 123.97 215 134C240.67 148.33 266.33 156.30 292 162.67C327.93 171.59 363.87 176.71 399.8 180.91"/>
+          </g>
+          <path class="plot-axes" d="M61 32V220H395"/>
+          <path class="plot-guide" id="orbit-guide" d="M215 220V134H61"/>
+          <g class="plot-marker" id="orbit-marker" transform="translate(215 134)">
+            <circle r="10"/>
+            <circle r="4.5"/>
+          </g>
+          <g class="plot-ticks" text-anchor="end">
+            <text x="51" y="52">2.0</text>
+            <text x="51" y="95">1.5</text>
+            <text x="51" y="138">1.0</text>
+            <text x="51" y="181">0.5</text>
+          </g>
+          <g class="plot-ticks" text-anchor="middle">
+            <text x="138" y="237">0.5</text>
+            <text x="215" y="237">1.0</text>
+            <text x="292" y="237">1.5</text>
+            <text x="369" y="237">2.0</text>
+          </g>
+          <text class="plot-label" x="226" y="258" text-anchor="middle">Incoming weight</text>
+          <text class="plot-label" transform="translate(15 125) rotate(-90)" text-anchor="middle">Outgoing weight</text>
+          <g class="plot-key">
+            <rect x="266" y="45" width="117" height="25" rx="3"/>
+            <path d="M276 57.5h15"/>
+            <text x="299" y="61">Fixed function</text>
+          </g>
+        </svg>
+        <dl class="orbit-values">
+          <div><dt>Incoming</dt><dd id="incoming-value">1.00</dd></div>
+          <div><dt>Outgoing</dt><dd id="outgoing-value">1.00</dd></div>
+          <div><dt>Charge <var>b</var></dt><dd id="charge-value">0.00</dd></div>
+          <div><dt>Output at x = 1</dt><dd id="output-value">1.00</dd></div>
+        </dl>
+        <p class="orbit-note" id="orbit-note">The <strong>charge</strong> is the difference between the two squared weights. On the blue curve, the charge changes but this single ReLU unit computes the same function.</p>
+      </figure>
+    </section>
+
+    <section class="shell impact" aria-label="Results at a glance">
+      <dl class="impact-grid">
+        <div>
+          <dt class="eyebrow">Late-task accuracy</dt>
+          <dd><strong>+2.78 <small>pp</small></strong><span>vs. plain node perturbation</span></dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Final charge displacement</dt>
+          <dd><strong>~6,500<small>&times;</small></strong><span>lower than plain node perturbation</span></dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Estimated energy overhead</dt>
+          <dd><strong>+0.27<small>%</small></strong><span>with damping every 10 updates</span></dd>
+        </div>
+      </dl>
+      <p class="source-note">Accuracy and displacement: 100-task ReLU Permuted MNIST, 10 seeds, no decay or norm budget (Table 2). Energy: per-step 45 nm CMOS estimate versus plain NP, not a device measurement (Table 5).</p>
+    </section>
+
+    <section class="shell section overview" id="overview" aria-labelledby="overview-title">
+      <div>
+        <p class="eyebrow section-label"><span>01</span> Overview</p>
+        <h2 id="overview-title">The same predictions.<br><em>A harder next task.</em></h2>
+      </div>
+      <div class="section-copy">
+        <p>Node perturbation (NP) lets a network learn without backpropagation. It perturbs neurons and uses the resulting change in loss, together with local activity, to update the weights.</p>
+        <p>In a ReLU network, many different weight settings compute exactly the same function. The paper shows that, to leading order at a fixed network state, NP noise produces a random walk along these symmetries; exact gradients have no first-order component along them. As the incoming and outgoing weights drift out of balance, the network can become harder to train on what comes next.</p>
+      </div>
+    </section>
+
+    <section class="method section" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-label"><span>02</span> Method</p>
+            <h2 id="method-title">Correct the weights.<br><em>Keep the function.</em></h2>
+          </div>
+          <p class="section-copy"><strong>Gauge-damped node perturbation (GD-NP)</strong> adds a periodic, local correction to the usual perturbation update. It needs no additional forward passes for the homogeneous ReLU core.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number">01</span>
+            <h3>Measure the imbalance</h3>
+            <p>Subtract the outgoing squared norm from the incoming squared norm. This difference is the hidden unit's <em>symmetry charge</em>.</p>
+            <p class="formula"><var>b</var> = <var>n</var><sub>in</sub> &minus; <var>n</var><sub>out</sub></p>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <h3>Aim for the initial charge</h3>
+            <p>Set a target partway back toward the initial charge. This avoids forcing equal norms where the layer widths favor an unequal pair.</p>
+            <p class="formula"><var>T</var> = (1 &minus; &alpha;)<var>b</var> + &alpha;<var>b</var><sub>0</sub></p>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <h3>Rescale both sides</h3>
+            <p>Choose a positive scale for that target. Divide the incoming weights and multiply the outgoing weights by the same scale.</p>
+            <p class="formula">(<var>w</var><sub>in</sub> / <var>c</var>, <var>c</var><var>w</var><sub>out</sub>)</p>
+          </li>
+        </ol>
+        <p class="source-note">In compatible positively homogeneous units, each correction is an exact symmetry. The unclipped charge-contraction result applies to an isolated layer pair, not a simultaneous sweep across shared weights.</p>
+        <details class="method-detail">
+          <summary>How is the rescaling factor chosen?</summary>
+          <p>After rescaling, the two squared norms become <var>n</var><sub>in</sub> / <var>c</var><sup>2</sup> and <var>c</var><sup>2</sup><var>n</var><sub>out</sub>. For positive norms there is one positive <var>c</var> that sets their difference to <var>T</var> (Eq. 5).</p>
+          <p>For ReLU, ReLU(<var>z</var> / <var>c</var>) = ReLU(<var>z</var>) / <var>c</var> when <var>c</var> &gt; 0. The reciprocal factor on the outgoing weights cancels it, preserving the current function in exact arithmetic.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="shell section results" id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow section-label"><span>03</span> Evidence</p>
+          <h2 id="results-title">Less drift.<br><em>More room to learn.</em></h2>
+        </div>
+        <p class="section-copy">On a 100-task ReLU stream, GD-NP improved late-task accuracy and reduced drift versus plain NP. But lower drift is not the same as higher accuracy: NP with decay scored highest among the four configurations below.</p>
+      </div>
+      <div class="results-grid">
+        <div class="results-table">
+          <table aria-describedby="results-note">
+            <caption>100-task Permuted MNIST <span>ReLU MLP &middot; 10 seeds</span></caption>
+            <thead>
+              <tr><th scope="col">Update rule</th><th scope="col">Late accuracy</th><th scope="col">Final displacement</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Plain NP</th><td>74.65% <small>&plusmn; 0.12 pp</small></td><td>3.0 &times; 10<sup>2</sup></td></tr>
+              <tr><th scope="row">NP + decay</th><td>78.40% <small>&plusmn; 0.12 pp</small></td><td>3.4 &times; 10<sup>2</sup></td></tr>
+              <tr class="highlight"><th scope="row">GD-NP</th><td>77.43% <small>&plusmn; 0.10 pp</small></td><td>4.6 &times; 10<sup>&minus;2</sup></td></tr>
+              <tr><th scope="row">GD-NP + decay</th><td>76.55% <small>&plusmn; 0.06 pp</small></td><td>3.6 &times; 10<sup>&minus;2</sup></td></tr>
+            </tbody>
+          </table>
+          <p class="source-note" id="results-note">Table 2, without a norm budget. Late accuracy is the mean over the last 10 tasks, &plusmn; standard error. Lower displacement means less departure from the initial charges.</p>
+        </div>
+        <aside class="reset-note" aria-labelledby="reset-title">
+          <p class="eyebrow">Table 1 <span aria-hidden="true">/</span> One-shot reset</p>
+          <h3 id="reset-title">What if we reset the charge once?</h3>
+          <p class="reset-copy">We reset drifted models toward their initial charges before the next task. The relative change in predictions from the reset was at most 4.1 &times; 10<sup>&minus;7</sup>.</p>
+          <figure class="gain-plot">
+            <figcaption>Next-task gain vs. plain NP <span>Percentage points (95% confidence intervals)</span></figcaption>
+            <dl class="gain-chart">
+              <div class="gain-row" style="--low: -.19; --gain: 1.22; --high: 2.45">
+                <dt>Task 20</dt>
+                <dd class="gain-track" aria-hidden="true"><span class="gain-interval"></span></dd>
+                <dd class="gain-reading">+1.22 <small>(&minus;0.19, +2.45)</small></dd>
+              </div>
+              <div class="gain-row" style="--low: 1.63; --gain: 2.55; --high: 3.37">
+                <dt>Task 60</dt>
+                <dd class="gain-track" aria-hidden="true"><span class="gain-interval"></span></dd>
+                <dd class="gain-reading">+2.55 <small>(+1.63, +3.37)</small></dd>
+              </div>
+              <div class="gain-row" style="--low: 2.08; --gain: 2.74; --high: 3.38">
+                <dt>Task 80</dt>
+                <dd class="gain-track" aria-hidden="true"><span class="gain-interval"></span></dd>
+                <dd class="gain-reading">+2.74 <small>(+2.08, +3.38)</small></dd>
+              </div>
+              <div class="gain-row" style="--low: 1.73; --gain: 2.40; --high: 3.05">
+                <dt>Task 100</dt>
+                <dd class="gain-track" aria-hidden="true"><span class="gain-interval"></span></dd>
+                <dd class="gain-reading">+2.40 <small>(+1.73, +3.05)</small></dd>
+              </div>
+            </dl>
+            <div class="gain-axis" aria-hidden="true"><span><span>0</span><span>1</span><span>2</span><span>3</span></span></div>
+          </figure>
+          <p class="reset-takeaway">The first interval crosses zero; the three later intervals are entirely positive.</p>
+        </aside>
+      </div>
+      <div class="evidence-notes">
+        <div>
+          <h3>Beyond the MLP</h3>
+          <p>Per-channel correction reduced drift by 661&ndash;1,652&times; in the 50-task RGB Split-CIFAR ConvNet experiments. Rescaling query&ndash;key and value&ndash;output pairs reduced attention drift by 249&ndash;769&times; (Section 6.2).</p>
+        </div>
+        <div>
+          <h3>Where the guarantee stops</h3>
+          <p>Compatible ReLU units and attention pairs admit exact rescaling. Tanh units do not, and quantized writes can break reciprocity. The hardware study used simulated writes, and the benchmarks measure current-task learning, not retention.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <p class="eyebrow">ICLR 2027 <span aria-hidden="true">/</span> Research project</p>
+        <p class="footer-title">Symmetry Drift</p>
+        <p>Controlling Symmetry Drift in<br>Forward-Only Continual Learning.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Explore the paper">
+        <h2>Explore</h2>
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+      <div class="footer-nav">
+        <h2>Resources</h2>
+        <a href="https://saura.bh/">Researcher website <span aria-hidden="true">&#8599;</span></a>
+        <a data-paper-link hidden>Paper <span aria-hidden="true">&#8599;</span></a>
+        <span class="paper-status" id="paper-status">Public paper link pending</span>
+      </div>
+      <a class="to-top" href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+    </div>
+    <div class="footer-art">
+      <p class="shell eyebrow plate-label">Plate 01 <span aria-hidden="true">/</span> A landscape of equivalent states</p>
+      <img src="assets/landscape.svg" width="1440" height="410" alt="" loading="lazy" decoding="async">
+    </div>
+  </footer>
+</body>
+</html>
