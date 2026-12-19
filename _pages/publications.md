@@ -16,7 +16,7 @@ description: Peer-reviewed work and pre-prints, newest first.
   <li class="pub">
     <p class="pub__title">Controlling Symmetry Drift in Forward-Only Continual Learning</p>
     <p class="pub__authors"><strong>Saurabh Yadav</strong></p>
-    <p class="pub__venue">International Conference on Learning Representations(ICLR), 2025</p>
+    <p class="pub__venue">International Conference on Learning Representations(ICLR), 2027</p>
     <p class="pub__links"><a href="" rel="noopener" target="_blank">paper</a><a href="https://www.saura.bh/projects/symmetry-drift/" rel="noopener" target="_blank">project page</a></p>
   </li>
 </ul>
