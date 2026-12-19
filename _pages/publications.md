@@ -11,6 +11,16 @@ description: Peer-reviewed work and pre-prints, newest first.
   · <a href="https://github.com/{{ site.github_username }}" rel="noopener" target="_blank">GitHub</a>.
 </p>
 
+<h2 class="pub-year">2027</h2>
+<ul class="pubs">
+  <li class="pub">
+    <p class="pub__title">Controlling Symmetry Drift in Forward-Only Continual Learning</p>
+    <p class="pub__authors"><strong>Saurabh Yadav</strong></p>
+    <p class="pub__venue">International Conference on Learning Representations(ICLR), 2025</p>
+    <p class="pub__links"><a href="" rel="noopener" target="_blank">paper</a><a href="https://www.saura.bh/projects/symmetry-drift/" rel="noopener" target="_blank">project page</a></p>
+  </li>
+</ul>
+
 <h2 class="pub-year">2026</h2>
 <ul class="pubs">
   <li class="pub">
@@ -40,6 +50,7 @@ description: Peer-reviewed work and pre-prints, newest first.
     <p class="pub__title">SELECT: Selective Context Transfer for Class-Incremental Semantic Segmentation</p>
     <p class="pub__authors">Avi Gupta, <strong>Saurabh Yadav</strong>, Koteswar Rao Jerripothula</p>
     <p class="pub__venue">Proceedings of the British Machine Vision Conference (BMVC), 2026</p>
+    <p class="pub__links"><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00222.pdf" rel="noopener" target="_blank">paper</a></p>
   </li>
 </ul>
 
@@ -49,6 +60,7 @@ description: Peer-reviewed work and pre-prints, newest first.
     <p class="pub__title">SAMWave: Adapting SAM to Difficult Tasks</p>
     <p class="pub__authors"><strong>Saurabh Yadav</strong>, Avi Gupta, Koteswar Rao Jerripothula</p>
     <p class="pub__venue">Proceedings of the British Machine Vision Conference (BMVC), 2025</p>
+    <p class="pub__links"><a href="https://bmva-archive.org.uk/bmvc/2025/assets/papers/Paper_698/paper.pdf" rel="noopener" target="_blank">paper</a></p>
   </li>
   <li class="pub">
     <p class="pub__title">Deep Complex Spatio-Spectral Networks with Complex Visual Inputs</p>
