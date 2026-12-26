@@ -14,6 +14,56 @@
   <script src="script.js" defer></script>
 </head>
 <body id="top" data-paper-url="">
+  <svg class="svg-library" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="icon-external" d="M4 12 12 4M5 4h7v7"/>
+      <path id="icon-reset" d="M3 7a5 5 0 1 1 1 5M3 3v4h4"/>
+      <path id="icon-play" d="M5 3.5 12 8l-7 4.5z"/>
+      <path id="icon-pause" d="M6 4v8m4-8v8"/>
+      <pattern id="neuron-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+        <path d="M1 0v5" stroke="#1f3c83" stroke-width=".7" opacity=".35"/>
+      </pattern>
+      <path id="sketched-node" d="M-17 1c-.4-9.5 7.4-17.3 17.5-17C10-16 17.2-9.3 17 1S9 17.8-.5 17C-10 17-17.4 10.1-17 1Z"/>
+      <path id="sketched-ring" d="M-13-16c7-5 18-5 25 1M-19 4c1 9 8 15 17 16m8 0c7-1 13-7 14-13"/>
+      <path id="incoming-wires" d="M88 82c71-3 129 40 192 61M88 143c70 2 135-3 192 0M88 204c70 3 127-38 192-61"/>
+      <path id="outgoing-wire" d="M280 143c56-3 132 3 192 0"/>
+      <g class="weight-callouts" id="weight-callouts">
+        <path d="M177 73c9 7 15 18 21 32m-6-3 6 3 1-7m188-25c-8 17-11 38-15 62m-3-7 3 7 6-5"/>
+        <text x="171" y="65" text-anchor="middle">incoming</text>
+        <text x="391" y="65" text-anchor="middle">outgoing</text>
+      </g>
+      <g id="network-scaffold">
+        <path class="sketch-guides" d="M88 46v181 M280 46v181 M472 46v181 M123 37h45m-8-4 8 4-8 4m153-4h45m-8-4 8 4-8 4"/>
+        <path class="sketch-wires" d="M88 82c63-8 124 1 192 0m-192 0c68 14 129 72 192 122m-192-61c60-14 129-45 192-61m-192 61c67 2 133 36 192 61m-192 0c74-14 124-96 192-122m-192 122c66 1 129-6 192 0m0-122c56 10 126 36 192 61m-192 61c61-7 131-52 192-61"/>
+        <g class="sketch-labels" text-anchor="middle">
+          <text x="88" y="26">Inputs</text>
+          <text x="280" y="26">Hidden layer</text>
+          <text x="472" y="26">Output</text>
+        </g>
+      </g>
+      <g id="network-nodes">
+        <g class="sketch-nodes">
+          <use href="#sketched-node" transform="translate(88 82) rotate(-11)"/>
+          <use href="#sketched-node" transform="translate(88 143) rotate(7)"/>
+          <use href="#sketched-node" transform="translate(88 204) rotate(-5)"/>
+          <use href="#sketched-node" transform="translate(280 82) rotate(8)"/>
+          <use href="#sketched-node" transform="translate(280 204) rotate(-13)"/>
+        </g>
+        <g class="sketch-node-emphasis" transform="translate(280 143)">
+          <use href="#sketched-node" class="sketch-node-paper"/>
+          <use href="#sketched-node" fill="url(#neuron-hatch)"/>
+          <use href="#sketched-ring" class="sketch-ring"/>
+          <circle r="3" class="sketch-dot"/>
+        </g>
+        <g class="sketch-node-emphasis" transform="translate(472 143)">
+          <use href="#sketched-node" class="sketch-node-paper"/>
+          <text class="sketch-annotation" y="5" text-anchor="middle" stroke="none">y</text>
+        </g>
+        <path class="sketch-guides" d="M280 225v11"/>
+        <text class="sketch-annotation" x="280" y="253" text-anchor="middle">ReLU unit</text>
+      </g>
+    </defs>
+  </svg>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -26,134 +76,245 @@
         <span>Symmetry Drift</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#overview">Overview</a>
+        <a href="#overview">Perturbation</a>
+        <a href="#orbit">Symmetry</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
-        <a class="nav-paper" data-paper-link hidden>Paper <span aria-hidden="true">&#8599;</span></a>
+        <a class="nav-paper" data-paper-link hidden>Paper <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-external"/></svg></a>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="shell hero" aria-labelledby="paper-title">
-      <div class="hero-copy">
-        <p class="eyebrow venue"><span class="venue-dot" aria-hidden="true"></span> Accepted at ICLR 2027</p>
-        <h1 id="paper-title">
-          Controlling <em>Symmetry Drift</em>
-          <span class="title-tail">in Forward-Only<br>
-            Continual Learning</span>
-        </h1>
+    <section class="hero" aria-labelledby="paper-title">
+      <div class="shell">
+        <h1 id="paper-title">Controlling <span class="title-phrase">Symmetry Drift</span> <span class="title-continuation">in Forward-Only Continual Learning</span></h1>
         <p class="byline">
-          <span class="byline-label">Contact</span>
-          <a href="https://saura.bh/">Saurabh Yadav <span aria-hidden="true">&#8599;</span></a>
-          <span class="byline-divider" aria-hidden="true"></span> Microsoft
+          <span class="byline-label">Author</span>
+          <a href="https://saura.bh/">Saurabh Yadav <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-external"/></svg></a>
+          <span class="affiliation">
+            <svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true">
+              <path fill="#f25022" d="M0 0h10v10H0z"/>
+              <path fill="#7fba00" d="M12 0h10v10H12z"/>
+              <path fill="#00a4ef" d="M0 12h10v10H0z"/>
+              <path fill="#ffb900" d="M12 12h10v10H12z"/>
+            </svg>
+            Microsoft
+          </span>
         </p>
-        <p class="lede">Node perturbation can unbalance ReLU weights without changing predictions. <strong>Gauge damping</strong> limits that drift so the model can keep learning.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#orbit">Try the demo <span aria-hidden="true">&#8595;</span></a>
-          <a class="button button-outline" href="#results">View results <span aria-hidden="true">&#8594;</span></a>
-          <a class="button button-outline" data-paper-link hidden>Read the paper <span aria-hidden="true">&#8599;</span></a>
+        <a class="hero-paper" data-paper-link hidden>Read the paper <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-external"/></svg></a>
+      </div>
+    </section>
+
+    <section class="shell tutorial" id="overview" aria-labelledby="overview-title" tabindex="-1">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow section-label"><span>01</span> Forward-only learning</p>
+          <h2 id="overview-title">Node perturbation</h2>
         </div>
+        <p class="section-copy"><strong>Node perturbation</strong> learns without backpropagation. Run an example twice: once normally, and once with random noise added before a neuron activates. The change in loss guides the weight update.</p>
       </div>
 
-      <figure class="orbit" id="orbit" tabindex="-1">
-        <figcaption class="orbit-heading">
-          <p class="eyebrow">ReLU unit <span aria-hidden="true">/</span> Symmetry orbit</p>
-          <p class="orbit-title">One function, many weights.</p>
-        </figcaption>
-        <div class="orbit-controls" hidden>
-          <div class="range-label">
-            <label for="orbit-scale">Rescale weights <span id="scale-value" aria-hidden="true">c = 1.00</span></label>
-            <button type="button" class="orbit-reset" id="orbit-reset" aria-label="Reset to starting weights">Reset</button>
-          </div>
-          <input id="orbit-scale" type="range" min="-1" max="1" step="0.05" value="0" aria-describedby="orbit-note">
-          <p class="visually-hidden" id="orbit-status" role="status"></p>
+      <figure class="network-exhibit" id="perturbation-demo" data-phase="clean">
+        <figcaption class="exhibit-caption"><span class="eyebrow">Fig. 01</span> Follow one noisy neuron</figcaption>
+        <div class="phase-controls" role="group" aria-label="Node perturbation steps" hidden>
+          <button type="button" class="phase-button" data-np-phase="clean" aria-pressed="true" aria-controls="perturbation-sketch"><span aria-hidden="true">1.</span> Clean pass</button>
+          <button type="button" class="phase-button" data-np-phase="noise" aria-pressed="false" aria-controls="perturbation-sketch"><span aria-hidden="true">2.</span> Add noise</button>
+          <button type="button" class="phase-button" data-np-phase="compare" aria-label="Compare loss" aria-pressed="false" aria-controls="perturbation-sketch"><span aria-hidden="true">3.</span> Compare</button>
         </div>
-        <svg class="orbit-plot" viewBox="0 0 430 263" aria-hidden="true">
-          <defs>
-            <clipPath id="orbit-plot-area">
-              <rect x="61" y="35" width="331" height="185"/>
-            </clipPath>
-          </defs>
-          <path class="plot-grid" d="M61 48H392 M61 91H392 M61 134H392 M61 177H392 M138 35V220 M215 35V220 M292 35V220 M369 35V220"/>
-          <g clip-path="url(#orbit-plot-area)">
-            <path class="plot-context" d="M87 31C106 158 187 198 392 208 M105 32C137 159 238 185 392 197 M167 31C192 85 239 134 392 165 M209 32C249 89 310 127 392 143"/>
-            <path class="plot-orbit" d="M130.3 28.89C140.57 57.20 150.83 74.12 161.1 87.69C179.07 111.44 197.03 123.97 215 134C240.67 148.33 266.33 156.30 292 162.67C327.93 171.59 363.87 176.71 399.8 180.91"/>
-          </g>
-          <path class="plot-axes" d="M61 32V220H395"/>
-          <path class="plot-guide" id="orbit-guide" d="M215 220V134H61"/>
-          <g class="plot-marker" id="orbit-marker" transform="translate(215 134)">
-            <circle r="10"/>
-            <circle r="4.5"/>
-          </g>
-          <g class="plot-ticks" text-anchor="end">
-            <text x="51" y="52">2.0</text>
-            <text x="51" y="95">1.5</text>
-            <text x="51" y="138">1.0</text>
-            <text x="51" y="181">0.5</text>
-          </g>
-          <g class="plot-ticks" text-anchor="middle">
-            <text x="138" y="237">0.5</text>
-            <text x="215" y="237">1.0</text>
-            <text x="292" y="237">1.5</text>
-            <text x="369" y="237">2.0</text>
-          </g>
-          <text class="plot-label" x="226" y="258" text-anchor="middle">Incoming weight</text>
-          <text class="plot-label" transform="translate(15 125) rotate(-90)" text-anchor="middle">Outgoing weight</text>
-          <g class="plot-key">
-            <rect x="266" y="45" width="117" height="25" rx="3"/>
-            <path d="M276 57.5h15"/>
-            <text x="299" y="61">Fixed function</text>
-          </g>
-        </svg>
-        <dl class="orbit-values">
-          <div><dt>Incoming</dt><dd id="incoming-value">1.00</dd></div>
-          <div><dt>Outgoing</dt><dd id="outgoing-value">1.00</dd></div>
-          <div><dt>Charge <var>b</var></dt><dd id="charge-value">0.00</dd></div>
-          <div><dt>Output at x = 1</dt><dd id="output-value">1.00</dd></div>
-        </dl>
-        <p class="orbit-note" id="orbit-note">The <strong>charge</strong> is the difference between the two squared weights. On the blue curve, the charge changes but this single ReLU unit computes the same function.</p>
+        <div class="perturbation-layout">
+          <div class="network-plate" id="perturbation-sketch">
+            <svg class="network-sketch" viewBox="0 0 560 262" aria-hidden="true">
+              <use href="#network-scaffold"/>
+              <use class="sketch-wire ink-in" href="#incoming-wires"/>
+              <use class="sketch-wire ink-out" href="#outgoing-wire"/>
+              <path class="np-pulse" d="M88 143c70 2 135-3 192 0 56-3 132 3 192 0" pathLength="1"/>
+              <use href="#network-nodes"/>
+              <g class="np-noise">
+                <path d="M270 124l-5-7m0 15-9-3m13 34-5 6m24-46 6-7m2 47 7 4m-5-33 10-4m-6-10c8-17 23-26 39-30m-38 24-1 6 6-2"/>
+                <text x="343" y="87">+0.2 noise</text>
+              </g>
+              <text class="sketch-output" id="np-sketch-output" x="472" y="184" text-anchor="middle">1.0</text>
+            </svg>
+            <dl class="network-readout">
+              <div><dt>Before ReLU</dt><dd id="np-activation">1.0</dd></div>
+              <div><dt>Output</dt><dd id="np-output">1.0</dd></div>
+              <div><dt id="np-loss-label">Loss</dt><dd id="np-loss">0.080</dd></div>
+            </dl>
+            <p class="sketch-note">Toy example: only the highlighted unit contributes to this output. The target is 1.4; loss is half the squared error.</p>
+            <p class="visually-hidden" id="np-status" role="status"></p>
+          </div>
+          <ol class="walkthrough">
+            <li data-np-note="clean">
+              <h3>Run a clean pass</h3>
+              <p>With no noise, the output is <strong>1.0</strong> and the loss is <strong>0.080</strong>.</p>
+            </li>
+            <li data-np-note="noise">
+              <h3>Try a small perturbation</h3>
+              <p>Add <strong>+0.2</strong> before the highlighted node's ReLU, without changing its weights. The output rises to <strong>1.2</strong> and the loss drops to <strong>0.020</strong>.</p>
+            </li>
+            <li data-np-note="compare">
+              <h3>Use the loss difference</h3>
+              <p>The change is <strong>&minus;0.060</strong>. Because this perturbation helped, the update nudges the incoming weights to raise the node's input on this example. The update uses the noise, loss difference, and local input activity.</p>
+            </li>
+          </ol>
+        </div>
       </figure>
     </section>
 
-    <section class="shell impact" aria-label="Results at a glance">
-      <dl class="impact-grid">
+    <section class="shell tutorial symmetry" id="orbit" aria-labelledby="orbit-title" tabindex="-1">
+      <div class="section-heading">
         <div>
-          <dt class="eyebrow">Late-task accuracy</dt>
-          <dd><strong>+2.78 <small>pp</small></strong><span>vs. plain node perturbation</span></dd>
+          <p class="eyebrow section-label"><span>02</span> Rescaling symmetry</p>
+          <h2 id="orbit-title">The symmetry orbit</h2>
         </div>
-        <div>
-          <dt class="eyebrow">Final charge displacement</dt>
-          <dd><strong>~6,500<small>&times;</small></strong><span>lower than plain node perturbation</span></dd>
+        <div class="section-copy">
+          <p>Now turn off the noise. A ReLU passes positive inputs through and sets negative ones to zero. In this bias-free network, halving a neuron's incoming weights and doubling its outgoing weights cancel out. The neuron's activation changes, but the network's predictions don't.</p>
+          <p>All such reciprocal weight settings form a <strong>symmetry orbit</strong>.</p>
         </div>
-        <div>
-          <dt class="eyebrow">Estimated energy overhead</dt>
-          <dd><strong>+0.27<small>%</small></strong><span>with damping every 10 updates</span></dd>
-        </div>
-      </dl>
-      <p class="source-note">Accuracy and displacement: 100-task ReLU Permuted MNIST, 10 seeds, no decay or norm budget (Table 2). Energy: per-step 45 nm CMOS estimate versus plain NP, not a device measurement (Table 5).</p>
-    </section>
+      </div>
 
-    <section class="shell section overview" id="overview" aria-labelledby="overview-title">
-      <div>
-        <p class="eyebrow section-label"><span>01</span> Overview</p>
-        <h2 id="overview-title">The same predictions.<br><em>A harder next task.</em></h2>
-      </div>
-      <div class="section-copy">
-        <p>Node perturbation (NP) lets a network learn without backpropagation. It perturbs neurons and uses the resulting change in loss, together with local activity, to update the weights.</p>
-        <p>In a ReLU network, many different weight settings compute exactly the same function. The paper shows that, to leading order at a fixed network state, NP noise produces a random walk along these symmetries; exact gradients have no first-order component along them. As the incoming and outgoing weights drift out of balance, the network can become harder to train on what comes next.</p>
-      </div>
+      <figure class="network-exhibit">
+        <figcaption class="exhibit-caption"><span class="eyebrow">Fig. 02</span> Same network, reciprocal weights</figcaption>
+        <div class="orbit-controls" hidden>
+          <div class="orbit-playback">
+            <button type="button" class="button button-primary" id="orbit-play">
+              <svg class="icon play-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-play"/></svg>
+              <svg class="icon pause-icon" viewBox="0 0 16 16" aria-hidden="true" hidden><use href="#icon-pause"/></svg>
+              <span>Play orbit</span>
+            </button>
+            <button type="button" class="button button-outline" id="orbit-reset" aria-label="Reset to starting weights">
+              <svg class="icon reset-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-reset"/></svg> Reset
+            </button>
+          </div>
+          <div class="range-control">
+            <label for="orbit-scale">Rescale weights <span id="scale-value" aria-hidden="true">c = 1.00</span></label>
+            <input id="orbit-scale" type="range" min="-1" max="1" step="0.025" value="0" aria-describedby="orbit-note">
+          </div>
+          <p class="visually-hidden" id="orbit-status" role="status"></p>
+        </div>
+        <div class="orbit-layout">
+          <div class="network-plate">
+            <svg class="network-sketch" id="orbit-network" viewBox="0 0 560 262" aria-hidden="true">
+              <use href="#network-scaffold"/>
+              <use class="sketch-wire ink-in" href="#incoming-wires"/>
+              <use class="sketch-wire ink-out" href="#outgoing-wire"/>
+              <use href="#network-nodes"/>
+              <use href="#weight-callouts"/>
+              <text class="sketch-output" id="orbit-sketch-output" x="472" y="184" text-anchor="middle">1.00</text>
+            </svg>
+            <dl class="network-readout orbit-values">
+              <div><dt>Incoming scale</dt><dd>&times;<span id="incoming-value">1.00</span></dd></div>
+              <div><dt>Outgoing scale</dt><dd>&times;<span id="outgoing-value">1.00</span></dd></div>
+              <div><dt>Charge <var>b</var></dt><dd id="charge-value">0.00</dd></div>
+              <div><dt>Output</dt><dd id="output-value">1.00</dd></div>
+            </dl>
+          </div>
+          <div class="orbit-chart">
+            <p class="chart-heading eyebrow">Weight space</p>
+            <svg class="orbit-plot" viewBox="0 0 430 263" aria-hidden="true">
+              <defs>
+                <clipPath id="orbit-plot-area">
+                  <rect x="61" y="35" width="331" height="185"/>
+                </clipPath>
+              </defs>
+              <path class="plot-grid" d="M61 48H392 M61 91H392 M61 134H392 M61 177H392 M138 35V220 M215 35V220 M292 35V220 M369 35V220"/>
+              <path class="plot-orbit" clip-path="url(#orbit-plot-area)" d="M130.3 28.89C140.57 57.20 150.83 74.12 161.1 87.69C179.07 111.44 197.03 123.97 215 134C240.67 148.33 266.33 156.30 292 162.67C327.93 171.59 363.87 176.71 399.8 180.91"/>
+              <path class="plot-axes" d="M61 32V220H395"/>
+              <path class="plot-guide" id="orbit-guide" d="M215 220V134H61"/>
+              <g class="plot-marker" id="orbit-marker" transform="translate(215 134)">
+                <circle r="10"/>
+                <circle r="4.5"/>
+              </g>
+              <g class="plot-ticks" text-anchor="end">
+                <text x="51" y="52">2.0</text>
+                <text x="51" y="95">1.5</text>
+                <text x="51" y="138">1.0</text>
+                <text x="51" y="181">0.5</text>
+              </g>
+              <g class="plot-ticks" text-anchor="middle">
+                <text x="138" y="237">0.5</text>
+                <text x="215" y="237">1.0</text>
+                <text x="292" y="237">1.5</text>
+                <text x="369" y="237">2.0</text>
+              </g>
+              <text class="plot-label" x="226" y="258" text-anchor="middle">Incoming scale</text>
+              <text class="plot-label" transform="translate(15 125) rotate(-90)" text-anchor="middle">Outgoing scale</text>
+            </svg>
+          </div>
+        </div>
+        <p class="sketch-note orbit-note" id="orbit-note">Thicker lines mean larger weights. Each point on the blue curve pairs an incoming factor of 1/<var>c</var> with an outgoing factor of <var>c</var>. The output is always 1.00 for this input. The readout shows the <strong>charge</strong>: incoming squared norm minus outgoing squared norm, with both norms initially 1.</p>
+      </figure>
+      <p class="tutorial-end">Why does this matter? At a fixed network state, perturbation noise can make the weights wander along the orbit, even though exact gradients have no first-order component in that direction. Accumulated imbalance can make the next task harder to learn.</p>
     </section>
 
     <section class="method section" id="method" aria-labelledby="method-title">
       <div class="shell">
         <div class="section-heading">
           <div>
-            <p class="eyebrow section-label"><span>02</span> Method</p>
-            <h2 id="method-title">Correct the weights.<br><em>Keep the function.</em></h2>
+            <p class="eyebrow section-label"><span>03</span> Method</p>
+            <h2 id="method-title">Gauge damping</h2>
           </div>
           <p class="section-copy"><strong>Gauge-damped node perturbation (GD-NP)</strong> adds a periodic, local correction to the usual perturbation update. It needs no additional forward passes for the homogeneous ReLU core.</p>
         </div>
+
+        <figure class="network-exhibit" id="damping-demo">
+          <figcaption class="exhibit-caption"><span class="eyebrow">Fig. 03</span> One damping step, same prediction</figcaption>
+          <p class="sketch-note damping-note">Start at a drifted point on the orbit: the incoming weights have doubled and the outgoing weight has halved. In this example, one unclipped step moves the charge halfway back to its initial value of zero. Divide the incoming side by about 1.32 and multiply the outgoing side by that same factor.</p>
+          <div class="damping-layout">
+            <div class="network-plate">
+              <div class="damping-plate-header"><h3>Before damping</h3></div>
+              <svg class="network-sketch" viewBox="0 0 560 262" style="--incoming-width: 4.8; --outgoing-width: 1.2" aria-hidden="true">
+                <use href="#network-scaffold"/>
+                <use class="sketch-wire ink-in" href="#incoming-wires"/>
+                <use class="sketch-wire ink-out" href="#outgoing-wire"/>
+                <use href="#network-nodes"/>
+                <use href="#weight-callouts"/>
+                <text class="sketch-output" x="472" y="184" text-anchor="middle">1.00</text>
+              </svg>
+              <dl class="network-readout orbit-values">
+                <div><dt>Incoming scale</dt><dd>&times;2.00</dd></div>
+                <div><dt>Outgoing scale</dt><dd>&times;0.50</dd></div>
+                <div><dt>Charge <var>b</var></dt><dd>+3.75</dd></div>
+                <div><dt>Clean output</dt><dd>1.00</dd></div>
+              </dl>
+              <dl class="damping-probe">
+                <dt>Output change with +0.2 noise</dt>
+                <dd><span class="damping-probe-track" style="--probe-fill: 50%" aria-hidden="true"></span><strong>+0.100</strong></dd>
+              </dl>
+            </div>
+            <div class="network-plate" id="damping-after">
+              <div class="damping-plate-header">
+                <h3>After damping</h3>
+                <button type="button" class="button button-outline" id="damping-replay" aria-controls="damping-after" hidden>
+                  <svg class="icon reset-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-reset"/></svg> Replay correction
+                </button>
+              </div>
+              <svg class="network-sketch" id="damping-network" viewBox="0 0 560 262" style="--incoming-width: 3.646; --outgoing-width: 1.580" aria-hidden="true">
+                <use href="#network-scaffold"/>
+                <use class="sketch-wire ink-in" href="#incoming-wires"/>
+                <use class="sketch-wire ink-out" href="#outgoing-wire"/>
+                <use href="#network-nodes"/>
+                <use href="#weight-callouts"/>
+                <text class="sketch-output" id="damping-sketch-output" x="472" y="184" text-anchor="middle">1.00</text>
+              </svg>
+              <dl class="network-readout orbit-values">
+                <div><dt>Incoming scale</dt><dd>&times;<span id="damping-incoming">1.52</span></dd></div>
+                <div><dt>Outgoing scale</dt><dd>&times;<span id="damping-outgoing">0.66</span></dd></div>
+                <div><dt>Charge <var>b</var></dt><dd id="damping-charge">+1.88</dd></div>
+                <div><dt>Clean output</dt><dd id="damping-output">1.00</dd></div>
+              </dl>
+              <dl class="damping-probe">
+                <dt>Output change with +0.2 noise</dt>
+                <dd><span class="damping-probe-track" id="damping-probe-track" style="--probe-fill: 65.820%" aria-hidden="true"></span><strong id="damping-probe">+0.132</strong></dd>
+              </dl>
+            </div>
+          </div>
+          <p class="sketch-note damping-note"><strong>Why it helps:</strong> The thin outgoing connection before damping muffles a change at the highlighted neuron. After damping, the same +0.2 perturbation reaches the output more strongly. In this example, the loss comparison gets a larger signal even though the clean prediction hasn't moved.</p>
+          <p class="sketch-note damping-note">In a separate <a href="#reset-title">one-shot reset experiment</a>, a full reset after task 100 improved next-task accuracy by 2.40 percentage points on ReLU Permuted MNIST.</p>
+          <p class="visually-hidden" id="damping-status" role="status"></p>
+        </figure>
+
         <ol class="steps">
           <li>
             <span class="step-number">01</span>
@@ -186,10 +347,27 @@
     <section class="shell section results" id="results" aria-labelledby="results-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow section-label"><span>03</span> Evidence</p>
-          <h2 id="results-title">Less drift.<br><em>More room to learn.</em></h2>
+          <p class="eyebrow section-label"><span>04</span> Evidence</p>
+          <h2 id="results-title">Late-task accuracy and drift</h2>
         </div>
         <p class="section-copy">On a 100-task ReLU stream, GD-NP improved late-task accuracy and reduced drift versus plain NP. But lower drift is not the same as higher accuracy: NP with decay scored highest among the four configurations below.</p>
+      </div>
+      <div class="impact" role="group" aria-label="Results at a glance">
+        <dl class="impact-grid">
+          <div>
+            <dt class="eyebrow">Late-task accuracy</dt>
+            <dd><strong>+2.78 <small>pp</small></strong><span>vs. plain node perturbation</span></dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Final charge displacement</dt>
+            <dd><strong>~6,500<small>&times;</small></strong><span>lower than plain node perturbation</span></dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Estimated energy overhead</dt>
+            <dd><strong>+0.27<small>%</small></strong><span>with damping every 10 updates</span></dd>
+          </div>
+        </dl>
+        <p class="source-note">Accuracy and displacement: 100-task ReLU Permuted MNIST, 10 seeds, no decay or norm budget (Table 2). Energy: per-step 45 nm CMOS estimate versus plain NP, not a device measurement (Table 5).</p>
       </div>
       <div class="results-grid">
         <div class="results-table">
@@ -262,7 +440,8 @@
       </div>
       <nav class="footer-nav" aria-label="Explore the paper">
         <h2>Explore</h2>
-        <a href="#overview">Overview</a>
+        <a href="#overview">Node perturbation</a>
+        <a href="#orbit">Symmetry orbit</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
       </nav>
